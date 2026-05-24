@@ -106,3 +106,4 @@ View sections in Gmail by clicking labels in the left sidebar.
 ## License
 
 MIT — use and modify freely.
+
