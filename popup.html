@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Email Funnel Pro</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>Email Funnel Pro</h1>
+      <p class="subtitle">Spam cleanup · deadlines · priority · informal</p>
+    </header>
+
+    <section class="status" id="status-card">
+      <span class="status-dot" id="status-dot"></span>
+      <div>
+        <div id="status-text">Checking connection…</div>
+        <div class="status-meta" id="status-meta"></div>
+      </div>
+    </section>
+
+    <section class="auth-actions">
+      <button type="button" id="btn-sign-in" class="btn btn-primary">Connect Gmail</button>
+      <button type="button" id="btn-sign-out" class="btn btn-ghost hidden">Sign out</button>
+    </section>
+
+    <section class="settings">
+      <h2>Automation</h2>
+      <label class="toggle">
+        <input type="checkbox" id="enable-funnel" checked>
+        <span>Enable auto funnel</span>
+      </label>
+      <label class="toggle">
+        <input type="checkbox" id="auto-delete-spam" checked>
+        <span>Auto-delete spam</span>
+      </label>
+      <label class="toggle">
+        <input type="checkbox" id="check-deadlines" checked>
+        <span>Sort by deadlines</span>
+      </label>
+      <label class="toggle">
+        <input type="checkbox" id="move-informal" checked>
+        <span>Label informal mail</span>
+      </label>
+      <label class="toggle">
+        <input type="checkbox" id="star-important" checked>
+        <span>Star important mail</span>
+      </label>
+    </section>
+
+    <section class="stats">
+      <h2>Session stats</h2>
+      <div class="stat-grid">
+        <div class="stat">
+          <span class="stat-value" id="spam-count">0</span>
+          <span class="stat-label">Spam removed</span>
+        </div>
+        <div class="stat">
+          <span class="stat-value" id="deadline-count">0</span>
+          <span class="stat-label">Deadlines tagged</span>
+        </div>
+        <div class="stat">
+          <span class="stat-value" id="starred-count">0</span>
+          <span class="stat-label">Starred</span>
+        </div>
+        <div class="stat">
+          <span class="stat-value" id="informal-count">0</span>
+          <span class="stat-label">Informal</span>
+        </div>
+      </div>
+    </section>
+
+    <button type="button" id="refresh-emails" class="btn btn-primary">Run funnel now</button>
+    <a href="dashboard/index.html" target="_blank" class="btn btn-secondary">Open dashboard</a>
+
+    <p class="footnote" id="last-run">Last run: never</p>
+  </div>
+  <script src="popup.js"></script>
+</body>
+</html>

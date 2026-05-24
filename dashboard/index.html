@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Email Funnel Pro — Dashboard</title>
+  <link rel="stylesheet" href="dashboard.css">
+</head>
+<body>
+  <div class="layout">
+    <aside class="sidebar">
+      <h1>Email Funnel Pro</h1>
+      <p class="tagline">Gmail automation dashboard</p>
+      <nav>
+        <a href="#overview" class="active">Overview</a>
+        <a href="#labels">Gmail labels</a>
+        <a href="#setup">Setup guide</a>
+      </nav>
+    </aside>
+
+    <main>
+      <section id="overview">
+        <h2>Overview</h2>
+        <div class="cards">
+          <div class="card">
+            <span class="card-value" id="dash-spam">0</span>
+            <span class="card-label">Spam removed</span>
+          </div>
+          <div class="card">
+            <span class="card-value" id="dash-deadline">0</span>
+            <span class="card-label">Deadlines tagged</span>
+          </div>
+          <div class="card">
+            <span class="card-value" id="dash-starred">0</span>
+            <span class="card-label">Important starred</span>
+          </div>
+          <div class="card">
+            <span class="card-value" id="dash-informal">0</span>
+            <span class="card-label">Informal labeled</span>
+          </div>
+        </div>
+
+        <div class="panel">
+          <h3>How the funnel works</h3>
+          <ol>
+            <li><strong>Spam</strong> — Heuristic score; high-confidence mail is moved to Trash.</li>
+            <li><strong>Deadlines</strong> — Dates parsed from subject/body; labels like <code>Funnel/Urgent</code> or <code>Funnel/Deadline-2026-05-30</code>.</li>
+            <li><strong>Important</strong> — High-importance formal mail is starred and labeled <code>Funnel/Important</code>.</li>
+            <li><strong>Informal</strong> — Casual tone mail gets <code>Funnel/Informal</code> for a separate section in Gmail.</li>
+          </ol>
+          <button type="button" id="dash-run" class="btn">Run funnel now</button>
+          <p id="dash-status" class="hint"></p>
+        </div>
+      </section>
+
+      <section id="labels" class="panel-section">
+        <h2>Gmail labels created</h2>
+        <ul class="label-list">
+          <li><code>Funnel/Important</code> — Starred priority mail</li>
+          <li><code>Funnel/Informal</code> — Casual / social tone</li>
+          <li><code>Funnel/Urgent</code> — Due within 24 hours</li>
+          <li><code>Funnel/Overdue</code> — Past deadline</li>
+          <li><code>Funnel/Deadline-YYYY-MM-DD</code> — Specific due dates</li>
+        </ul>
+        <p class="hint">In Gmail, click a label in the left sidebar to view that section.</p>
+      </section>
+
+      <section id="setup" class="panel-section">
+        <h2>Setup guide</h2>
+        <ol class="setup-steps">
+          <li>Create a project in <a href="https://console.cloud.google.com/" target="_blank" rel="noopener">Google Cloud Console</a>.</li>
+          <li>Enable the <strong>Gmail API</strong>.</li>
+          <li>Create OAuth 2.0 credentials (type: <strong>Chrome extension</strong>).</li>
+          <li>Copy your extension ID from <code>chrome://extensions</code> and paste it into the OAuth client.</li>
+          <li>Put the client ID in <code>manifest.json</code> under <code>oauth2.client_id</code>.</li>
+          <li>Load this folder as an unpacked extension in Chrome.</li>
+          <li>Click <strong>Connect Gmail</strong> in the popup.</li>
+        </ol>
+      </section>
+    </main>
+  </div>
+  <script src="dashboard.js"></script>
+</body>
+</html>
